@@ -1,0 +1,1255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Boba & Co. — Premium Milk Tea Experience</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --primary: #2D1810;
+      --primary-light: #4A3428;
+      --accent: #FF6B35;
+      --accent-light: #FF8A5C;
+      --accent-soft: #FFE5DC;
+      --secondary: #F4A261;
+      --bg: linear-gradient(135deg, #FFF8F5 0%, #FFF2EC 100%);
+      --surface: rgba(255, 255, 255, 0.9);
+      --surface-elevated: rgba(255, 255, 255, 0.95);
+      --text: #2D1810;
+      --text-muted: #6B4E3D;
+      --shadow-soft: 0 4px 20px rgba(45, 24, 16, 0.08);
+      --shadow-medium: 0 8px 30px rgba(45, 24, 16, 0.12);
+      --shadow-strong: 0 15px 40px rgba(45, 24, 16, 0.15);
+      --radius: 16px;
+      --radius-large: 24px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * { box-sizing: border-box; }
+    
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      scroll-behavior: smooth;
+    }
+
+    /* Header with enhanced styling */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(20px);
+      background: rgba(255, 248, 245, 0.95);
+      border-bottom: 1px solid rgba(45, 24, 16, 0.08);
+      padding: 20px 0;
+      transition: var(--transition);
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: var(--transition);
+    }
+
+    .brand:hover {
+      transform: translateY(-2px);
+    }
+
+    .logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-medium);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 0%, rgba(255, 255, 255, 0.2) 100%);
+      border-radius: inherit;
+    }
+
+    .logo svg {
+      width: 36px;
+      height: 36px;
+      filter: drop-shadow(0 2px 8px rgba(0,0,0,0.1));
+      z-index: 1;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 1.2;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    /* Enhanced buttons */
+    .btn {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+      border: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      color: white;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, transparent 100%);
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-medium);
+    }
+
+    .btn:hover::before {
+      opacity: 1;
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn.secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 2px solid rgba(45, 24, 16, 0.1);
+    }
+
+    .btn.secondary:hover {
+      background: var(--surface-elevated);
+      border-color: var(--accent);
+    }
+
+    /* Main content layout */
+    main {
+      max-width: 1200px;
+      margin: 32px auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 32px;
+      align-items: start;
+    }
+
+    /* Enhanced menu card */
+    .menu-card {
+      background: var(--surface);
+      backdrop-filter: blur(20px);
+      border-radius: var(--radius-large);
+      padding: 32px;
+      box-shadow: var(--shadow-medium);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .menu-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 32px;
+      gap: 24px;
+    }
+
+    .menu-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 700;
+      margin: 0;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .menu-subtitle {
+      color: var(--text-muted);
+      font-size: 16px;
+      margin-top: 8px;
+      font-weight: 500;
+    }
+
+    .search-container {
+      position: relative;
+      min-width: 280px;
+    }
+
+    .search {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 2px solid transparent;
+      transition: var(--transition);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .search:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.1);
+    }
+
+    .search input {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 15px;
+      font-weight: 500;
+      flex: 1;
+      color: var(--text);
+    }
+
+    .search input::placeholder {
+      color: var(--text-muted);
+    }
+
+    /* Enhanced grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    /* Menu item cards with animations */
+    .item {
+      background: var(--surface-elevated);
+      border-radius: var(--radius);
+      padding: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      transition: var(--transition);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .item::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--accent-soft) 0%, transparent 100%);
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .item:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-strong);
+      border-color: var(--accent);
+    }
+
+    .item:hover::before {
+      opacity: 1;
+    }
+
+    .item-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .thumb {
+      width: 100%;
+      height: 140px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #FFE5DC 0%, #FFF2EC 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .thumb::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 107, 53, 0.1) 0%, transparent 70%);
+    }
+
+    .bubble-tea-icon {
+      font-size: 48px;
+      filter: drop-shadow(0 4px 12px rgba(45, 24, 16, 0.1));
+    }
+
+    .item-name {
+      font-weight: 700;
+      font-size: 18px;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .item-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .item-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .price {
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--accent);
+    }
+
+    .add-btn {
+      padding: 10px 16px;
+      font-size: 14px;
+      border-radius: 10px;
+    }
+
+    /* Enhanced cart */
+    .cart {
+      position: sticky;
+      top: 120px;
+      background: var(--surface);
+      backdrop-filter: blur(20px);
+      padding: 28px;
+      border-radius: var(--radius-large);
+      box-shadow: var(--shadow-medium);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      height: fit-content;
+    }
+
+    .cart-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .cart-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--text);
+    }
+
+    .cart-badge {
+      background: var(--accent);
+      color: white;
+      border-radius: 12px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      min-width: 20px;
+      text-align: center;
+    }
+
+    .cart-empty {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+    }
+
+    .cart-empty-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+      opacity: 0.6;
+    }
+
+    .cart-items {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-height: 400px;
+      overflow-y: auto;
+      margin-bottom: 24px;
+    }
+
+    .cart-item {
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: var(--transition);
+      animation: slideInUp 0.3s ease-out;
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .cart-item:hover {
+      background: rgba(255, 255, 255, 0.8);
+      transform: translateX(4px);
+    }
+
+    .cart-item-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent-soft) 0%, #FFF2EC 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-name {
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .cart-item-price {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 8px;
+      padding: 4px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: none;
+      background: var(--accent);
+      color: white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      transition: var(--transition);
+    }
+
+    .qty-btn:hover {
+      background: var(--accent-light);
+      transform: scale(1.1);
+    }
+
+    .qty-display {
+      min-width: 32px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .cart-item-total {
+      font-weight: 800;
+      color: var(--accent);
+      margin-left: 12px;
+    }
+
+    /* Cart totals */
+    .totals {
+      border-top: 2px solid rgba(45, 24, 16, 0.08);
+      padding-top: 20px;
+      margin-bottom: 20px;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .total-row.final {
+      font-size: 18px;
+      font-weight: 800;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(45, 24, 16, 0.08);
+      color: var(--accent);
+    }
+
+    .checkout-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .checkout-actions .btn {
+      flex: 1;
+      text-align: center;
+      padding: 14px;
+    }
+
+    /* Modal enhancements */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-content {
+      background: var(--surface-elevated);
+      border-radius: var(--radius-large);
+      padding: 32px;
+      width: 100%;
+      max-width: 500px;
+      box-shadow: var(--shadow-strong);
+      animation: slideInUp 0.3s ease-out;
+    }
+
+    .modal h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      margin: 0 0 24px 0;
+      color: var(--text);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-input, .form-select {
+      width: 100%;
+      padding: 16px;
+      border-radius: 12px;
+      border: 2px solid rgba(45, 24, 16, 0.1);
+      background: rgba(255, 255, 255, 0.8);
+      font-size: 14px;
+      font-family: inherit;
+      transition: var(--transition);
+    }
+
+    .form-input:focus, .form-select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.1);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      margin-top: 32px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 48px 24px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* Responsive design */
+    @media (max-width: 1024px) {
+      main {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      
+      .cart {
+        position: relative;
+        top: 0;
+      }
+      
+      .menu-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+      }
+      
+      .search-container {
+        min-width: auto;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-content {
+        padding: 0 16px;
+      }
+      
+      main {
+        padding: 0 16px;
+        margin: 20px auto;
+      }
+      
+      .menu-card, .cart {
+        padding: 20px;
+      }
+      
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .brand {
+        gap: 12px;
+      }
+      
+      .logo {
+        width: 48px;
+        height: 48px;
+      }
+      
+      .title {
+        font-size: 20px;
+      }
+    }
+
+    /* Loading animation */
+    .loading {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 1s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <div class="brand">
+        <div class="logo">
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="24" fill="none" stroke="white" stroke-width="2" opacity="0.3"/>
+            <path d="M16 28c0 12 6 20 16 20s16-8 16-20H16z" fill="white" opacity="0.9"/>
+            <circle cx="24" cy="38" r="3" fill="white" opacity="0.8"/>
+            <circle cx="32" cy="42" r="2" fill="white" opacity="0.8"/>
+            <circle cx="40" cy="38" r="2.5" fill="white" opacity="0.8"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="title">Boba & Co.</div>
+          <div class="subtitle">Premium milk tea experience</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn" id="view-menu-btn">Explore Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="menu-card">
+      <div class="menu-header">
+        <div>
+          <h2 class="menu-title">Signature Collection</h2>
+          <div class="menu-subtitle">Handcrafted with premium ingredients and love</div>
+        </div>
+        <div class="search-container">
+          <div class="search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M21 21l-4.35-4.35" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="11" cy="11" r="6" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <input id="search" placeholder="Search flavors, ingredients..." />
+          </div>
+        </div>
+      </div>
+
+      <div class="grid" id="menu-grid">
+        <!-- Items populated by JS -->
+      </div>
+    </section>
+
+    <aside class="cart">
+      <div class="cart-header">
+        <h3 class="cart-title">Your Order</h3>
+        <div class="cart-badge" id="cart-count" style="display: none;">0</div>
+      </div>
+      
+      <div class="cart-empty" id="cart-empty">
+        <div class="cart-empty-icon">🛒</div>
+        <div>Your cart is empty</div>
+        <div style="font-size: 12px; margin-top: 8px;">Add some delicious drinks to get started</div>
+      </div>
+      
+      <div class="cart-items" id="cart-items"></div>
+      
+      <div class="totals" id="totals" style="display: none;">
+        <div class="total-row">
+          <span>Subtotal</span>
+          <strong id="subtotal">₱0.00</strong>
+        </div>
+        <div class="total-row">
+          <span>Tax (10%)</span>
+          <span id="tax">₱0.00</span>
+        </div>
+        <div class="total-row final">
+          <span>Total</span>
+          <strong id="total">₱0.00</strong>
+        </div>
+      </div>
+
+      <div class="checkout-actions" id="checkout-actions" style="display: none;">
+        <button class="btn secondary" id="clear-btn">Clear Cart</button>
+        <button class="btn" id="checkout-btn">Checkout</button>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <p>✨ Crafted with love — Made with premium ingredients sourced locally</p>
+  </footer>
+
+  <!-- Enhanced Checkout Modal -->
+  <div class="modal" id="checkout-modal">
+    <div class="modal-content">
+      <h3>Complete Your Order</h3>
+      <div class="form-group">
+        <input class="form-input" id="cust-name" placeholder="Full Name" required />
+      </div>
+      <div class="form-group">
+        <input class="form-input" id="cust-phone" placeholder="Phone Number" type="tel" required />
+      </div>
+      <div class="form-group">
+        <select class="form-select" id="pickup-method">
+          <option value="pickup">Store Pickup (Ready in 10-15 mins)</option>
+          <option value="delivery">Delivery (+₱30 - 30-45 mins)</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button class="btn secondary" id="cancel-checkout">Cancel</button>
+        <button class="btn" id="confirm-checkout">Place Order</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Enhanced Receipt Modal -->
+  <div class="modal" id="receipt-modal">
+    <div class="modal-content">
+      <h3>Order Confirmed! 🎉</h3>
+      <div id="receipt-content"></div>
+      <div class="modal-actions">
+        <button class="btn" id="close-receipt">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Enhanced menu data with emojis
+    const MENU = [
+      { 
+        id: 'mt1', 
+        name: 'Classic Milk Tea', 
+        price: 95, 
+        desc: 'Traditional black tea with creamy milk and chewy tapioca pearls', 
+        emoji: '🧋' 
+      },
+      { 
+        id: 'mt2', 
+        name: 'Brown Sugar Boba', 
+        price: 110, 
+        desc: 'Rich brown sugar syrup swirled with fresh milk and signature pearls', 
+        emoji: '🤎' 
+      },
+      { 
+        id: 'mt3', 
+        name: 'Taro Milk Tea', 
+        price: 100, 
+        desc: 'Creamy purple taro root with a naturally sweet and nutty flavor', 
+        emoji: '💜' 
+      },
+      { 
+        id: 'mt4', 
+        name: 'Wintermelon Tea', 
+        price: 90, 
+        desc: 'Light and refreshing wintermelon with a delicate sweetness', 
+        emoji: '🍈' 
+      },
+      { 
+        id: 'mt5', 
+        name: 'Matcha Latte', 
+        price: 120, 
+        desc: 'Premium Japanese matcha powder with steamed milk and foam', 
+        emoji: '🍵' 
+      },
+      { 
+        id: 'mt6', 
+        name: 'Strawberry Milk', 
+        price: 105, 
+        desc: 'Fresh strawberry puree blended with creamy milk and fruit pearls', 
+        emoji: '🍓' 
+      },
+      { 
+        id: 'mt7', 
+        name: 'Thai Tea', 
+        price: 98, 
+        desc: 'Aromatic Thai tea with condensed milk and a hint of spice', 
+        emoji: '🇹🇭' 
+      },
+      { 
+        id: 'mt8', 
+        name: 'Honeydew Smoothie', 
+        price: 115, 
+        desc: 'Fresh honeydew melon blended into a creamy, refreshing smoothie', 
+        emoji: '🍯' 
+      }
+    ];
+
+    // DOM elements
+    const menuGrid = document.getElementById('menu-grid');
+    const search = document.getElementById('search');
+    const cartItems = document.getElementById('cart-items');
+    const cartEmpty = document.getElementById('cart-empty');
+    const cartCount = document.getElementById('cart-count');
+    const totals = document.getElementById('totals');
+    const checkoutActions = document.getElementById('checkout-actions');
+
+    // Cart state
+    let cart = {};
+    let isLoading = false;
+
+    // Render menu items with enhanced styling
+    function renderMenu(list) {
+      menuGrid.innerHTML = '';
+      
+      list.forEach((item, index) => {
+        const el = document.createElement('div');
+        el.className = 'item';
+        el.style.animationDelay = `${index * 0.1}s`;
+        
+        el.innerHTML = `
+          <div class="item-content">
+            <div class="thumb">
+              <div class="bubble-tea-icon">${item.emoji}</div>
+            </div>
+            <div class="item-name">${item.name}</div>
+            <div class="item-desc">${item.desc}</div>
+            <div class="item-footer">
+              <div class="price">₱${item.price.toFixed(2)}</div>
+              <button class="btn add-btn" data-id="${item.id}">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        `;
+        
+        menuGrid.appendChild(el);
+      });
+
+      // Attach event listeners
+      document.querySelectorAll('.add-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = btn.getAttribute('data-id');
+          addToCart(id, btn);
+        });
+      });
+    }
+
+    // Enhanced add to cart with animation
+    function addToCart(id, buttonEl) {
+      const item = MENU.find(m => m.id === id);
+      if (!item) return;
+
+      // Button loading state
+      const originalText = buttonEl.innerHTML;
+      buttonEl.innerHTML = '<div class="loading"></div>';
+      buttonEl.disabled = true;
+
+      setTimeout(() => {
+        cart[id] = cart[id] || { ...item, qty: 0 };
+        cart[id].qty += 1;
+        
+        // Restore button
+        buttonEl.innerHTML = originalText;
+        buttonEl.disabled = false;
+        
+        renderCart();
+        
+        // Success animation
+        buttonEl.style.transform = 'scale(0.95)';
+        setTimeout(() => {
+          buttonEl.style.transform = '';
+        }, 150);
+      }, 300);
+    }
+
+    // Enhanced cart rendering
+    function renderCart() {
+      const ids = Object.keys(cart);
+      const totalItems = ids.reduce((sum, id) => sum + cart[id].qty, 0);
+      
+      // Update cart count badge
+      if (totalItems > 0) {
+        cartCount.textContent = totalItems;
+        cartCount.style.display = 'block';
+      } else {
+        cartCount.style.display = 'none';
+      }
+
+      // Clear previous items
+      cartItems.innerHTML = '';
+
+      if (ids.length === 0) {
+        cartEmpty.style.display = 'block';
+        totals.style.display = 'none';
+        checkoutActions.style.display = 'none';
+        return;
+      }
+
+      cartEmpty.style.display = 'none';
+      totals.style.display = 'block';
+      checkoutActions.style.display = 'flex';
+
+      let subtotal = 0;
+      
+      ids.forEach(id => {
+        const item = cart[id];
+        subtotal += item.price * item.qty;
+        
+        const cartItem = document.createElement('div');
+        cartItem.className = 'cart-item';
+        cartItem.innerHTML = `
+          <div class="cart-item-thumb">${item.emoji}</div>
+          <div class="cart-item-info">
+            <div class="cart-item-name">${item.name}</div>
+            <div class="cart-item-price">₱${item.price.toFixed(2)} each</div>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" data-action="dec" data-id="${id}">−</button>
+            <div class="qty-display">${item.qty}</div>
+            <button class="qty-btn" data-action="inc" data-id="${id}">+</button>
+          </div>
+          <div class="cart-item-total">₱${(item.price * item.qty).toFixed(2)}</div>
+        `;
+        
+        cartItems.appendChild(cartItem);
+      });
+
+      // Attach quantity control listeners
+      cartItems.querySelectorAll('.qty-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = btn.getAttribute('data-id');
+          const action = btn.getAttribute('data-action');
+          
+          if (action === 'inc') {
+            cart[id].qty += 1;
+          } else if (action === 'dec') {
+            cart[id].qty -= 1;
+            if (cart[id].qty <= 0) {
+              delete cart[id];
+            }
+          }
+          
+          renderCart();
+        });
+      });
+
+      // Update totals
+      const tax = subtotal * 0.10;
+      const total = subtotal + tax;
+      
+      document.getElementById('subtotal').textContent = `₱${subtotal.toFixed(2)}`;
+      document.getElementById('tax').textContent = `₱${tax.toFixed(2)}`;
+      document.getElementById('total').textContent = `₱${total.toFixed(2)}`;
+    }
+
+    // Enhanced search functionality
+    function handleSearch() {
+      const query = search.value.trim().toLowerCase();
+      if (!query) {
+        renderMenu(MENU);
+        return;
+      }
+      
+      const filtered = MENU.filter(item => 
+        item.name.toLowerCase().includes(query) || 
+        item.desc.toLowerCase().includes(query)
+      );
+      
+      renderMenu(filtered);
+      
+      // Show no results message if needed
+      if (filtered.length === 0) {
+        menuGrid.innerHTML = `
+          <div style="grid-column: 1/-1; text-align: center; padding: 60px 20px; color: var(--text-muted);">
+            <div style="font-size: 48px; margin-bottom: 16px;">🔍</div>
+            <div style="font-size: 18px; font-weight: 600; margin-bottom: 8px;">No drinks found</div>
+            <div>Try searching for something else</div>
+          </div>
+        `;
+      }
+    }
+
+    // Enhanced checkout process
+    function handleCheckout() {
+      const modal = document.getElementById('checkout-modal');
+      modal.style.display = 'flex';
+      
+      // Focus on first input
+      setTimeout(() => {
+        document.getElementById('cust-name').focus();
+      }, 300);
+    }
+
+    function confirmCheckout() {
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const method = document.getElementById('pickup-method').value;
+      
+      if (!name || !phone) {
+        alert('Please fill in all required fields.');
+        return;
+      }
+
+      const items = Object.values(cart);
+      if (items.length === 0) {
+        alert('Your cart is empty.');
+        return;
+      }
+
+      // Calculate totals
+      const subtotal = items.reduce((sum, item) => sum + (item.qty * item.price), 0);
+      const tax = subtotal * 0.10;
+      let total = subtotal + tax;
+      const deliveryFee = method === 'delivery' ? 30 : 0;
+      total += deliveryFee;
+
+      // Generate order number
+      const orderNumber = 'BO' + Date.now().toString().slice(-6);
+
+      // Build receipt
+      const receiptContent = document.getElementById('receipt-content');
+      receiptContent.innerHTML = `
+        <div style="background: var(--accent-soft); padding: 20px; border-radius: 12px; margin-bottom: 24px;">
+          <div style="font-weight: 800; font-size: 18px; color: var(--accent); margin-bottom: 8px;">
+            Order #${orderNumber}
+          </div>
+          <div style="color: var(--text-muted); font-size: 14px;">
+            <strong>${name}</strong><br>
+            ${phone}<br>
+            ${method === 'pickup' ? 'Store Pickup' : 'Delivery'}
+            ${method === 'pickup' ? ' • Ready in 10-15 minutes' : ' • Arrives in 30-45 minutes'}
+          </div>
+        </div>
+        
+        <div style="margin-bottom: 24px;">
+          <h4 style="margin: 0 0 16px 0; color: var(--text);">Order Items</h4>
+          ${items.map(item => `
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(45, 24, 16, 0.08);">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <span style="font-size: 20px;">${item.emoji}</span>
+                <div>
+                  <div style="font-weight: 600;">${item.qty} × ${item.name}</div>
+                  <div style="font-size: 12px; color: var(--text-muted);">₱${item.price.toFixed(2)} each</div>
+                </div>
+              </div>
+              <div style="font-weight: 700; color: var(--accent);">₱${(item.qty * item.price).toFixed(2)}</div>
+            </div>
+          `).join('')}
+        </div>
+        
+        <div style="background: var(--surface); padding: 20px; border-radius: 12px;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+            <span>Subtotal</span>
+            <span>₱${subtotal.toFixed(2)}</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+            <span>Tax (10%)</span>
+            <span>₱${tax.toFixed(2)}</span>
+          </div>
+          ${deliveryFee > 0 ? `
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+              <span>Delivery Fee</span>
+              <span>₱${deliveryFee.toFixed(2)}</span>
+            </div>
+          ` : ''}
+          <div style="display: flex; justify-content: space-between; font-size: 18px; font-weight: 800; margin-top: 16px; padding-top: 16px; border-top: 2px solid var(--accent); color: var(--accent);">
+            <span>Total</span>
+            <span>₱${total.toFixed(2)}</span>
+          </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 24px; padding: 16px; background: var(--accent-soft); border-radius: 12px; color: var(--text-muted); font-size: 14px;">
+          ${method === 'pickup' ? 
+            '📍 Please come to our store for pickup<br>We\'ll have your order ready!' : 
+            '🚚 We\'ll deliver to your location<br>Track your order via SMS updates'
+          }
+        </div>
+      `;
+
+      // Hide checkout modal, show receipt
+      document.getElementById('checkout-modal').style.display = 'none';
+      document.getElementById('receipt-modal').style.display = 'flex';
+
+      // Clear cart and form
+      cart = {};
+      renderCart();
+      document.getElementById('cust-name').value = '';
+      document.getElementById('cust-phone').value = '';
+      document.getElementById('pickup-method').value = 'pickup';
+    }
+
+    // Event listeners
+    search.addEventListener('input', handleSearch);
+    search.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        handleSearch();
+      }
+    });
+
+    document.getElementById('view-menu-btn').addEventListener('click', () => {
+      document.querySelector('main').scrollIntoView({ 
+        behavior: 'smooth', 
+        block: 'start' 
+      });
+    });
+
+    document.getElementById('checkout-btn').addEventListener('click', handleCheckout);
+    
+    document.getElementById('clear-btn').addEventListener('click', () => {
+      if (confirm('Are you sure you want to clear your cart?')) {
+        cart = {};
+        renderCart();
+      }
+    });
+
+    document.getElementById('cancel-checkout').addEventListener('click', () => {
+      document.getElementById('checkout-modal').style.display = 'none';
+    });
+
+    document.getElementById('confirm-checkout').addEventListener('click', confirmCheckout);
+
+    document.getElementById('close-receipt').addEventListener('click', () => {
+      document.getElementById('receipt-modal').style.display = 'none';
+    });
+
+    // Close modals when clicking outside
+    document.querySelectorAll('.modal').forEach(modal => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          modal.style.display = 'none';
+        }
+      });
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal').forEach(modal => {
+          modal.style.display = 'none';
+        });
+      }
+    });
+
+    // Initialize the app
+    renderMenu(MENU);
+    renderCart();
+
+    // Add some loading states and micro-interactions
+    window.addEventListener('load', () => {
+      document.body.style.opacity = '0';
+      document.body.style.transition = 'opacity 0.3s ease-out';
+      
+      setTimeout(() => {
+        document.body.style.opacity = '1';
+      }, 100);
+    });
+
+    // Header scroll effect
+    let lastScrollTop = 0;
+    const header = document.querySelector('header');
+    
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+      
+      if (scrollTop > lastScrollTop && scrollTop > 100) {
+        header.style.transform = 'translateY(-100%)';
+      } else {
+        header.style.transform = 'translateY(0)';
+      }
+      
+      lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+    }, { passive: true });
+
+  </script>
+</body>
+</html>
